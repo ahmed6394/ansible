@@ -1,0 +1,22 @@
+---
+- name: Install My Packages
+  hosts: servers
+  become: yes
+
+  vars:
+    packages_to_install:
+      - unzip
+      - tree
+      - docker.io
+
+  tasks:
+    - name: Install packages
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages_to_install }}"
+
+    - name: Show the packages getting installed
+      debug:
+        msg: "installing {{ item }}"
+      loop: "{{ packages_to_install }}"

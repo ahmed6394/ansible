@@ -1,0 +1,31 @@
+---
+- name: Deploy index.html to nginx
+  hosts: servers
+  become: yes
+
+  tasks:
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy index.html to remote server
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Restart Nginx to ensure changes are live
+      service:
+        name: nginx
+        state: restarted
